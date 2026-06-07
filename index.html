@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>BTC Structure Analysis | MASKED_N — 2026.06.07</title>
+  <meta name="description" content="BTCオンチェーン・マクロ・デリバティブ統合分析レポート 2026.06.07">
+
+  <!-- ==================== Open Graph / X Card ==================== -->
+  <!-- Open Graph -->
+  <meta property="og:title" content="BTC構造分析 | MASKED_N 2026.06.07">
+  <meta property="og:description" content="オンチェーン・マクロ・デリバティブ統合分析レポート">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://maskedn-hub.github.io/MASKED_N20260607/">
+  <meta property="og:image" content="https://maskedn-hub.github.io/MASKED_N20260607/myavat.png">
+  <meta property="og:image:alt" content="MASKED_N Avatar">
+
+  <!-- Twitter / X Card → 小さいアバター用 -->
+  <meta name="twitter:card" content="summary">          <!-- ← ここを summary に変更 -->
+  <meta name="twitter:title" content="BTC構造分析 | MASKED_N 2026.06.07">
+  <meta name="twitter:description" content="オンチェーン・マクロ・デリバティブ統合分析レポート">
+  <meta name="twitter:image" content="https://maskedn-hub.github.io/MASKED_N20260607/myavat.png">
+  <meta name="twitter:image:alt" content="MASKED_N Avatar">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTC構造分析 | BTC Structure Analysis — MASKED_N</title>
+<meta name="description" content="BTC構造分析レポート 2026-06-07 | Bear Transition進行中。200W SMA接触。CME Basis急回復。VETO発動中。段階的蓄積フェーズ。by MASKED_N">
+<meta property="og:title" content="BTC構造分析 2026-06-07 | MASKED_N">
+<meta property="og:description" content="200W SMA接触・CME Basis急回復・VETO発動中。Bottom Detection進行中、段階的蓄積フェーズ突入。$61,860 / NEUTRAL判定。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="myavat.png">
+<meta name="twitter:title" content="BTC構造分析 2026-06-07 | MASKED_N">
+<meta name="twitter:description" content="200W SMA接触・CME Basis急回復・VETO発動中。$61,860 NEUTRAL — Bottom Detection進行中、段階的蓄積フェーズ。by MASKED_N">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf6ee;
+  --bg2: #fff8f0;
+  --bg3: #fff3e6;
+  --surface: #ffffff;
+  --surface2: #fff9f3;
+  --border: #e8d5b8;
+  --border2: #f0e0c8;
+  --amber: #f5a623;
+  --amber2: #e8900a;
+  --amber3: #ffc85a;
+  --amber-light: #fff3d0;
+  --red: #e8431a;
+  --red2: #c73a15;
+  --red-bg: #fff0eb;
+  --red-bg2: #ffe8e0;
+  --green: #2d8a4e;
+  --green2: #1e6b3b;
+  --green-bg: #edf7f1;
+  --yellow: #d4a017;
+  --yellow-bg: #fdf6dc;
+  --gray: #6b7280;
+  --gray2: #9ca3af;
+  --text: #1a1208;
+  --text2: #4a3520;
+  --text3: #7a6040;
+  --shadow: 0 2px 12px rgba(180,110,30,0.10);
+  --shadow2: 0 4px 24px rgba(180,110,30,0.15);
+  --font-main: 'Noto Sans JP', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Oswald', sans-serif;
+  --radius: 12px;
+  --radius2: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+  background-image: 
+    radial-gradient(ellipse at 20% 0%, rgba(245,166,35,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(232,67,26,0.05) 0%, transparent 60%);
+}
+
+/* ── STICKY HEADER ── */
+.sticky-header {
+  position: sticky; top: 0; z-index: 100;
+  background: linear-gradient(135deg, #1a0f00 0%, #2d1a05 50%, #1a0f00 100%);
+  border-bottom: 2px solid var(--amber);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--amber); object-fit: cover; }
+.header-brand { font-family: var(--font-display); font-size: 16px; color: var(--amber); letter-spacing: 1px; }
+.header-sub { font-family: var(--font-mono); font-size: 10px; color: #a88030; }
+.header-price { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #fff; }
+.header-change { font-family: var(--font-mono); font-size: 12px; color: #4ade80; background: rgba(74,222,128,0.15); padding: 2px 8px; border-radius: 4px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.header-date { font-family: var(--font-mono); font-size: 10px; color: #a88030; text-align: right; }
+.verdict-badge {
+  font-family: var(--font-display); font-size: 11px; font-weight: 600;
+  padding: 4px 12px; border-radius: 20px; letter-spacing: 1px;
+  background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow);
+}
+
+/* ── MAIN LAYOUT ── */
+.main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #1a0f00, #2d1a05, #3d2510);
+  border-radius: var(--radius);
+  border: 1px solid var(--amber);
+  padding: 24px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '₿';
+  position: absolute; right: -20px; top: -30px;
+  font-size: 200px; color: rgba(245,166,35,0.04);
+  font-family: var(--font-display);
+}
+.hero-top { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.hero-avatar { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--amber); object-fit: cover; flex-shrink: 0; }
+.hero-title { flex: 1; }
+.hero-title h1 { font-family: var(--font-display); font-size: clamp(18px,4vw,28px); color: var(--amber); letter-spacing: 2px; line-height: 1.2; }
+.hero-title p { font-family: var(--font-mono); font-size: 11px; color: #a88030; margin-top: 4px; }
+.hero-price-block { text-align: right; }
+.hero-price { font-family: var(--font-mono); font-size: clamp(24px,5vw,40px); font-weight: 700; color: #fff; }
+.hero-price-change { font-family: var(--font-mono); font-size: 14px; color: #4ade80; }
+.hero-metrics { display: grid; grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); gap: 10px; }
+.hero-metric {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(245,166,35,0.2);
+  border-radius: var(--radius2); padding: 10px 12px;
+}
+.hero-metric-label { font-size: 9px; color: #a88030; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+.hero-metric-value { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #fff; margin-top: 2px; }
+.hero-metric-sub { font-size: 9px; color: #888; margin-top: 1px; font-family: var(--font-mono); }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.grid-1 { margin-bottom: 14px; }
+.full-width { grid-column: 1 / -1; }
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow2); }
+.card-title {
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; gap: 6px;
+}
+.card-title span { color: var(--amber2); }
+
+/* STATUS BADGES */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.badge-bullish { background: var(--green-bg); color: var(--green); border: 1px solid rgba(45,138,78,0.3); }
+.badge-bearish { background: var(--red-bg); color: var(--red); border: 1px solid rgba(232,67,26,0.3); }
+.badge-neutral { background: var(--yellow-bg); color: var(--yellow); border: 1px solid rgba(212,160,23,0.3); }
+.badge-cap { background: #f3f4f6; color: var(--gray); border: 1px solid #d1d5db; }
+.badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+/* VETO ALERT */
+.veto-alert {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  color: #fca5a5; border: 2px solid #ef4444;
+  border-radius: var(--radius2); padding: 10px 14px;
+  font-family: var(--font-mono); font-size: 11px;
+  margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;
+}
+.veto-alert strong { color: #fef2f2; font-size: 12px; display: block; margin-bottom: 2px; }
+
+/* METRIC ROW */
+.metric-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--border2);
+  gap: 8px;
+}
+.metric-row:last-child { border-bottom: none; }
+.metric-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); flex: 1; }
+.metric-label small { display: block; font-size: 9px; color: var(--gray2); }
+.metric-value { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text); text-align: right; }
+.metric-value.up { color: var(--green); }
+.metric-value.down { color: var(--red); }
+.metric-value.neutral { color: var(--yellow); }
+.metric-value.amber { color: var(--amber2); }
+
+/* SIGNAL ITEMS */
+.signal-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid var(--border2);
+  font-size: 11px; font-family: var(--font-mono);
+}
+.signal-item:last-child { border-bottom: none; }
+.signal-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.signal-dot.bull { background: var(--green); }
+.signal-dot.bear { background: var(--red); }
+.signal-dot.neu { background: var(--yellow); }
+.signal-code { font-weight: 700; color: var(--amber2); min-width: 32px; }
+.signal-text { color: var(--text2); line-height: 1.4; }
+
+/* BOTTOM DETECTION GRID */
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bottom-col { }
+.bottom-col-title {
+  font-family: var(--font-display); font-size: 10px; letter-spacing: 1.5px;
+  color: var(--text3); text-transform: uppercase; margin-bottom: 8px;
+  padding: 4px 8px; border-radius: 4px;
+}
+.bottom-col-title.possible { background: var(--yellow-bg); color: var(--yellow); }
+.bottom-col-title.confirmed { background: var(--red-bg); color: var(--red); }
+.bottom-check-item {
+  display: flex; align-items: flex-start; gap: 6px;
+  padding: 5px 0; border-bottom: 1px solid var(--border2);
+  font-size: 10px; font-family: var(--font-mono);
+}
+.bottom-check-item:last-child { border-bottom: none; }
+.check-icon { font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+.check-label { color: var(--text2); line-height: 1.4; }
+.check-val { color: var(--text3); font-size: 9px; display: block; }
+.confirmed-bg { background: var(--red-bg); border-radius: var(--radius2); padding: 10px; }
+
+/* SCENARIO CARDS */
+.scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 12px; }
+.scenario-card {
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid;
+}
+.sc-bull { background: var(--green-bg); border-color: rgba(45,138,78,0.3); }
+.sc-base { background: var(--yellow-bg); border-color: rgba(212,160,23,0.3); }
+.sc-bear { background: var(--red-bg); border-color: rgba(232,67,26,0.3); }
+.sc-cap { background: #f3f4f6; border-color: #d1d5db; }
+.sc-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.sc-prob { font-family: var(--font-mono); font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.sc-bull .sc-title, .sc-bull .sc-prob { color: var(--green); }
+.sc-base .sc-title, .sc-base .sc-prob { color: var(--yellow); }
+.sc-bear .sc-title, .sc-bear .sc-prob { color: var(--red); }
+.sc-cap .sc-title, .sc-cap .sc-prob { color: var(--gray); }
+.sc-row { font-size: 10px; font-family: var(--font-mono); color: var(--text2); margin-bottom: 3px; }
+.sc-row strong { color: var(--text); }
+.sc-action { margin-top: 8px; font-size: 10px; font-family: var(--font-mono); font-weight: 600; padding: 4px 8px; border-radius: 4px; display: inline-block; }
+.sc-bull .sc-action { background: rgba(45,138,78,0.15); color: var(--green); }
+.sc-base .sc-action { background: rgba(212,160,23,0.15); color: var(--yellow); }
+.sc-bear .sc-action { background: rgba(232,67,26,0.15); color: var(--red); }
+.sc-cap .sc-action { background: rgba(107,114,128,0.15); color: var(--gray); }
+
+/* PORTFOLIO PIE */
+.portfolio-block { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.pie-wrap { position: relative; width: 100px; height: 100px; flex-shrink: 0; }
+.pie-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pie-label-main { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--text); }
+.pie-label-sub { font-size: 9px; color: var(--text3); font-family: var(--font-mono); }
+.pie-legend { display: flex; flex-direction: column; gap: 6px; }
+.pie-legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: var(--font-mono); }
+.pie-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.buy-zones { flex: 1; min-width: 200px; }
+.zone-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 8px; margin-bottom: 4px;
+  border-radius: var(--radius2); background: var(--bg3);
+  border-left: 3px solid var(--amber);
+  font-size: 10px; font-family: var(--font-mono);
+}
+.zone-label { font-weight: 700; color: var(--amber2); min-width: 48px; }
+.zone-price { font-weight: 600; color: var(--text); min-width: 110px; }
+.zone-pct { color: var(--text3); flex: 1; }
+.zone-size { font-weight: 700; color: var(--green); }
+
+/* CYCLE BAR */
+.cycle-bar-wrap { margin: 12px 0; }
+.cycle-bar-track { height: 12px; background: var(--bg3); border-radius: 6px; position: relative; overflow: hidden; border: 1px solid var(--border); }
+.cycle-bar-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--green), var(--amber), var(--red));
+  width: 75%;
+}
+.cycle-bar-marker { position: absolute; top: -4px; width: 20px; height: 20px; background: #fff; border: 3px solid var(--amber); border-radius: 50%; left: 73%; transform: translateX(-50%); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.cycle-labels { display: flex; justify-content: space-between; font-size: 9px; font-family: var(--font-mono); color: var(--text3); margin-top: 6px; }
+
+/* CME BASIS COMPARE */
+.cme-compare {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: var(--radius2);
+  background: var(--green-bg); border: 1px solid rgba(45,138,78,0.3);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  color: var(--green); margin: 8px 0; flex-wrap: wrap; gap: 4px;
+}
+.cme-val { font-size: 16px; font-weight: 700; }
+.cme-op { color: var(--text3); font-size: 14px; }
+.cme-ff { font-size: 16px; font-weight: 700; color: var(--red); }
+
+/* HEALTH GRID */
+.health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.health-item { padding: 8px 10px; border-radius: var(--radius2); background: var(--bg3); border: 1px solid var(--border2); }
+.health-item-title { font-size: 9px; font-family: var(--font-mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+.health-item-title small { display: block; font-size: 8px; }
+.health-item-status { font-size: 10px; font-family: var(--font-mono); font-weight: 600; }
+.h-good { color: var(--green); }
+.h-bad { color: var(--red); }
+.h-mixed { color: var(--yellow); }
+
+/* DIVERGENCE ITEMS */
+.div-item { padding: 8px 0; border-bottom: 1px solid var(--border2); }
+.div-item:last-child { border-bottom: none; }
+.div-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.div-code { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--amber2); min-width: 28px; }
+.div-text { font-size: 10px; font-family: var(--font-mono); color: var(--text2); line-height: 1.4; }
+.div-assess { font-size: 9px; font-family: var(--font-mono); font-weight: 600; margin-top: 2px; }
+
+/* RISK ITEMS */
+.risk-item { padding: 8px 0; border-bottom: 1px solid var(--border2); }
+.risk-item:last-child { border-bottom: none; }
+.risk-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.risk-code { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--red); min-width: 28px; }
+.risk-title { font-size: 11px; font-weight: 600; color: var(--text); font-family: var(--font-mono); }
+.risk-text { font-size: 10px; color: var(--text3); font-family: var(--font-mono); line-height: 1.4; }
+
+/* EVENT ITEMS */
+.event-item {
+  padding: 8px 10px; border-radius: var(--radius2);
+  background: var(--bg3); border-left: 3px solid var(--amber);
+  margin-bottom: 6px;
+}
+.event-item:last-child { margin-bottom: 0; }
+.event-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.event-code { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--amber2); }
+.event-title { font-size: 11px; font-weight: 600; color: var(--text); font-family: var(--font-mono); }
+.event-impact { font-size: 9px; padding: 1px 6px; border-radius: 3px; background: var(--red-bg); color: var(--red); font-family: var(--font-mono); font-weight: 600; }
+.event-text { font-size: 10px; color: var(--text3); font-family: var(--font-mono); line-height: 1.4; }
+
+/* COUNTER EVIDENCE */
+.counter-item {
+  padding: 10px 12px; border-radius: var(--radius2);
+  margin-bottom: 8px;
+}
+.counter-item:last-child { margin-bottom: 0; }
+.counter-bull { background: var(--green-bg); border-left: 3px solid var(--green); }
+.counter-bear { background: var(--red-bg); border-left: 3px solid var(--red); }
+.counter-title { font-size: 11px; font-weight: 600; font-family: var(--font-mono); color: var(--text); margin-bottom: 3px; }
+.counter-text { font-size: 10px; color: var(--text2); font-family: var(--font-mono); line-height: 1.5; }
+
+/* KEY METRICS TABLE */
+.km-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 8px; }
+.km-item { padding: 10px 12px; border-radius: var(--radius2); background: var(--bg3); border: 1px solid var(--border2); }
+.km-label { font-size: 9px; font-family: var(--font-mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+.km-value { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--text); }
+.km-sub { font-size: 9px; font-family: var(--font-mono); color: var(--text3); margin-top: 1px; }
+.km-status { font-size: 9px; font-family: var(--font-mono); font-weight: 600; margin-top: 3px; }
+
+/* RESEARCH SOURCES FOOTER */
+.sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px,1fr)); gap: 8px; }
+.source-chip {
+  padding: 6px 10px; border-radius: var(--radius2);
+  background: var(--surface2); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  color: var(--text2); text-align: center;
+  transition: all 0.2s;
+}
+.source-chip:hover { background: var(--amber-light); border-color: var(--amber); color: var(--amber2); }
+
+/* ABSORPTION / SELLER */
+.absorp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.absorp-item { padding: 7px 10px; border-radius: var(--radius2); background: var(--bg3); border: 1px solid var(--border2); }
+.absorp-label { font-size: 9px; font-family: var(--font-mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+.absorp-value { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text); }
+.absorp-value.warn { color: var(--red); }
+.absorp-value.ok { color: var(--green); }
+.absorp-value.neu { color: var(--yellow); }
+
+/* VELOCITY SECTION */
+.vel-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border2); }
+.vel-item:last-child { border-bottom: none; }
+.vel-label { font-size: 10px; font-family: var(--font-mono); color: var(--text3); flex: 1; }
+.vel-value { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text); }
+.vel-icon { font-size: 14px; }
+
+/* SECTION HEADER */
+.section-header {
+  font-family: var(--font-display); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--amber2); margin: 4px 0 8px 0;
+  display: flex; align-items: center; gap: 6px;
+}
+.section-header::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .bottom-grid { grid-template-columns: 1fr; }
+  .health-grid { grid-template-columns: 1fr; }
+  .absorp-grid { grid-template-columns: 1fr; }
+  .portfolio-block { flex-direction: column; }
+  .hero-top { flex-direction: column; }
+  .hero-price-block { text-align: left; }
+  .sticky-header { flex-wrap: wrap; }
+  .header-price { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .main { padding: 10px; }
+  .km-grid { grid-template-columns: 1fr 1fr; }
+  .sources-grid { grid-template-columns: repeat(3,1fr); }
+  .scenario-grid { grid-template-columns: 1fr; }
+}
+
+/* SMALL UTIL */
+.text-mono { font-family: var(--font-mono); }
+.text-xs { font-size: 10px; }
+.text-xxs { font-size: 9px; color: var(--text3); }
+.mt4 { margin-top: 4px; }
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.w100 { width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- ── STICKY HEADER ── -->
+<header class="sticky-header">
+  <div class="header-left">
+    <img src="myavat.png" class="avatar" alt="MASKED_N">
+    <div>
+      <div class="header-brand">BTC STRUCTURE ANALYZER</div>
+      <div class="header-sub">by MASKED_N · 2026-06-07</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div class="header-price">$61,860</div>
+    <div class="header-change">+3.97% ▲</div>
+    <div class="verdict-badge">NEUTRAL 中立</div>
+  </div>
+  <div class="header-right">
+    <div class="header-date">
+      ATH: $126,100<br>
+      Drawdown: -50.9%
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- ── 1. HERO HEADER ── -->
+<div class="hero">
+  <div class="hero-top">
+    <img src="myavat.png" class="hero-avatar" alt="MASKED_N">
+    <div class="hero-title">
+      <h1>BTC 構造分析 / STRUCTURE ANALYSIS</h1>
+      <p>SESSION DATE: 2026-06-07 · ANALYST: MASKED_N · ENGINE: BTC STRUCTURE ANALYZER</p>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-neutral">NEUTRAL 中立</span>
+        <span class="badge badge-warn">⚠ VETO ACTIVE ベトー発動中</span>
+        <span class="badge badge-warn">底値形成進行中 BOTTOM DEVELOPING</span>
+      </div>
+    </div>
+    <div class="hero-price-block">
+      <div class="hero-price">$61,860</div>
+      <div class="hero-price-change">+$2,360 / +3.97% ▲</div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:#a88030;margin-top:4px;">200W SMA: $61,821<br>差: $39 (CRITICAL)</div>
+    </div>
+  </div>
+  <div class="hero-metrics">
+    <div class="hero-metric">
+      <div class="hero-metric-label">2025 ATH 最高値</div>
+      <div class="hero-metric-value">$126,100</div>
+      <div class="hero-metric-sub">Drawdown: -50.9%</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">200D SMA</div>
+      <div class="hero-metric-value">$78,471</div>
+      <div class="hero-metric-sub">-21.2% below</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">Realized Price 実現価格</div>
+      <div class="hero-metric-value">$53,109</div>
+      <div class="hero-metric-sub">+16.5% above ✓</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">ETF Flow 1D ETFフロー</div>
+      <div class="hero-metric-value" style="color:#f87171;">-$325.7M</div>
+      <div class="hero-metric-sub">30D: -$4,595M</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">Fear &amp; Greed 恐怖指数</div>
+      <div class="hero-metric-value" style="color:#f87171;">12</div>
+      <div class="hero-metric-sub">EXTREME FEAR 極度の恐怖</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">CME Basis</div>
+      <div class="hero-metric-value" style="color:#4ade80;">4.20%</div>
+      <div class="hero-metric-sub">T-7: 0.63% → 急回復</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">OI Open Interest</div>
+      <div class="hero-metric-value" style="color:#f87171;">$21.56B</div>
+      <div class="hero-metric-sub">-16.7% (7D)</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-label">Funding Rate</div>
+      <div class="hero-metric-value" style="color:#fbbf24;">-0.0028%</div>
+      <div class="hero-metric-sub">Short 支配 ショート</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 2. MARKET STRUCTURE (large) ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">📐 2. 市場構造 / <span>MARKET STRUCTURE</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+    <div>
+      <div class="section-header">価格 / PRICE</div>
+      <div class="metric-row"><span class="metric-label">現在値 Current<small>T</small></span><span class="metric-value amber">$61,860</span></div>
+      <div class="metric-row"><span class="metric-label">前日値 T-1</span><span class="metric-value">$59,500</span></div>
+      <div class="metric-row"><span class="metric-label">1D変化 Change</span><span class="metric-value up">+$2,360 / +3.97%</span></div>
+      <div class="metric-row"><span class="metric-label">2025 ATH</span><span class="metric-value">$126,100</span></div>
+      <div class="metric-row"><span class="metric-label">ATH Drawdown</span><span class="metric-value down">-50.9%</span></div>
+    </div>
+    <div>
+      <div class="section-header">移動平均 / MOVING AVERAGES</div>
+      <div class="metric-row"><span class="metric-label">200D SMA</span><span class="metric-value down">$78,471 / -21.2%↓</span></div>
+      <div class="metric-row"><span class="metric-label">50D SMA</span><span class="metric-value down">$75,783 / -18.4%↓</span></div>
+      <div class="metric-row"><span class="metric-label">200W SMA <span style="color:var(--red)">⚠CRITICAL</span></span><span class="metric-value neutral">$61,821 / -0.1%↓</span></div>
+      <div class="metric-row"><span class="metric-label">Weekly 20EMA</span><span class="metric-value down">$76,208 / -18.8%↓</span></div>
+    </div>
+    <div>
+      <div class="section-header">実現価格 / REALIZED PRICE</div>
+      <div class="metric-row"><span class="metric-label">Realized Price 実現価格</span><span class="metric-value up">$53,109 / +16.5%↑</span></div>
+      <div class="metric-row"><span class="metric-label">STH Realized <small>短期保有者 含み損</small></span><span class="metric-value down">$74,594 / -17.0%↓</span></div>
+      <div class="metric-row"><span class="metric-label">LTH Realized <small>長期保有者 含み益</small></span><span class="metric-value up">$48,840 / +26.6%↑</span></div>
+    </div>
+  </div>
+  <div style="margin-top:12px;padding:10px 14px;background:var(--amber-light);border-radius:var(--radius2);border-left:4px solid var(--amber);font-family:var(--font-mono);font-size:10px;color:var(--text2);">
+    ⚠ <strong>CRITICAL NOTE:</strong> 200W SMA ($61,821) ≈ 現在値 ($61,860) — 差わずか$39。歴史的マクロ底値サポートに接触中。全短中期SMAが価格上方に位置（完全逆転構造）。STHコホート全員含み損 (-17.0%)。
+  </div>
+</div>
+</div>
+
+<!-- ── 3. MARKET REGIME / 4. MOMENTUM ── -->
+<div class="grid-2">
+<div class="card">
+  <div class="card-title">🔄 3. 市場レジーム / <span>MARKET REGIME</span></div>
+  <div class="flex-between" style="margin-bottom:10px;">
+    <span class="badge badge-bearish">ETF-driven Bear Transition ETF主導弱気転換</span>
+  </div>
+  <div class="metric-row"><span class="metric-label">Primary Regime 主要</span><span class="metric-value down">ETF-driven Bear Hybrid</span></div>
+  <div class="metric-row"><span class="metric-label">Secondary 副次</span><span class="metric-value down">Leverage-Flush デレバレッジ</span></div>
+  <div class="metric-row"><span class="metric-label">ETF Flow 1D</span><span class="metric-value down">-$325.7M</span></div>
+  <div class="metric-row"><span class="metric-label">ETF Flow 7D</span><span class="metric-value down">-$2,070.6M</span></div>
+  <div class="metric-row"><span class="metric-label">ETF Flow 30D</span><span class="metric-value down">-$4,595.0M</span></div>
+  <div class="metric-row"><span class="metric-label">ETF Avg Cost 平均コスト</span><span class="metric-value down">$83,085 (-$21,225)</span></div>
+  <div class="metric-row"><span class="metric-label">OI Change 変化</span><span class="metric-value down">-$4.31B / -16.7% (7D)</span></div>
+  <div class="metric-row"><span class="metric-label">Funding T-7→T</span><span class="metric-value down">+0.0022% → -0.0028%</span></div>
+  <div class="metric-row"><span class="metric-label">Spot CVD</span><span class="metric-value down">減少 82K→60K帯</span></div>
+  <div class="metric-row"><span class="metric-label">Coinbase Premium</span><span class="metric-value down">-0.06%</span></div>
+  <div style="margin-top:8px;" class="text-xxs text-mono">分類: ETF-driven Bear Transition with active Deleveraging</div>
+</div>
+
+<div class="card">
+  <div class="card-title">⚡ 4. モメンタム / <span>MARKET MOMENTUM &amp; FRAGILITY</span></div>
+  <div class="section-header">加速度 / VELOCITY</div>
+  <div class="vel-item">
+    <span class="vel-label">Price 価格 (1D)</span>
+    <span class="vel-value up">$59,500→$61,860 +3.97%</span>
+    <span class="vel-icon">⤴</span>
+  </div>
+  <div class="vel-item">
+    <span class="vel-label">OI (7D)</span>
+    <span class="vel-value down">-$4.31B -16.7%</span>
+    <span class="vel-icon" title="Accelerating加速中">↓↓ 🔴</span>
+  </div>
+  <div class="vel-item">
+    <span class="vel-label">ETF Flow 7D avg / 30D比</span>
+    <span class="vel-value down">-$295.8M/day (1.93x加速)</span>
+    <span class="vel-icon" title="Accelerating加速中">↓↓ 🔴</span>
+  </div>
+  <div class="vel-item">
+    <span class="vel-label">CME Basis T-7→T</span>
+    <span class="vel-value up">0.63%→4.20% 急回復</span>
+    <span class="vel-icon" title="Decelerating回復中">⤴ 🟢</span>
+  </div>
+  <div class="vel-item">
+    <span class="vel-label">Funding Rate</span>
+    <span class="vel-value neutral">-0.0028% ゼロ付近</span>
+    <span class="vel-icon" title="Stalling停滞">→ 🟡</span>
+  </div>
+  <div class="vel-item">
+    <span class="vel-label">Stablecoin Dom 支配率</span>
+    <span class="vel-value down">12.449 / -0.81% (7D)</span>
+    <span class="vel-icon" title="VETO発動">⛔ 🔴</span>
+  </div>
+  <div class="section-header mt8">弾性 / PRICE ELASTICITY</div>
+  <div class="text-xs text-mono" style="color:var(--text2);">ETF流出加速中・価格+3.97%バウンス → 🛡 Moderate Absorption<br>ショートカバー主導（$43.9M清算 &gt; ロング$17.4M）。有機需要なし。</div>
+  <div class="section-header mt8">毒性確認 / TOXIC IMBALANCE</div>
+  <div class="badge badge-bullish">未発動 NOT ACTIVE</div>
+  <div class="text-xxs mt4">OI↓ Funding↓ = Deleveraging Phase（Toxic Imbalanceより健全）</div>
+</div>
+</div>
+
+<!-- ── 5. MARKET HEALTH ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">🏥 5. 市場健全性 / <span>MARKET HEALTH</span></div>
+  <div style="margin-bottom:12px;">
+    <span class="badge badge-warn">⚠ FRAGILE / MIXED 脆弱・混合</span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-left:8px;">キャリー健全性急回復・需要と流動性は構造的に脆弱</span>
+  </div>
+  <div class="cme-compare">
+    <span>CME Basis キャリー</span>
+    <span class="cme-val">4.20%</span>
+    <span class="cme-op">&gt;</span>
+    <span>FF Rate 政策金利</span>
+    <span class="cme-ff">3.625%</span>
+    <span style="font-size:10px;color:var(--green);font-weight:700;">✅ VETO未発動 Carry Positive</span>
+  </div>
+  <div class="health-grid">
+    <div class="health-item">
+      <div class="health-item-title">流動性 Liquidity Health<small>Stablecoin Dom 12.449 / Supply -0.81%</small></div>
+      <div class="health-item-status h-bad">⚠ UNHEALTHY 不健全</div>
+    </div>
+    <div class="health-item">
+      <div class="health-item-title">レバレッジ Leverage Health<small>Price +3.97% / OI -16.7%</small></div>
+      <div class="health-item-status h-mixed">🟡 MIXED デレバレッジバウンス</div>
+    </div>
+    <div class="health-item">
+      <div class="health-item-title">取引所 Exchange Health<small>Reserve -0.256% (3D)</small></div>
+      <div class="health-item-status h-good">🟢 MILD POSITIVE 軽微ポジティブ</div>
+    </div>
+    <div class="health-item">
+      <div class="health-item-title">需要 Demand Health<small>Coinbase -0.06% / Funding -0.0028%</small></div>
+      <div class="health-item-status h-bad">🔴 UNHEALTHY 不健全</div>
+    </div>
+    <div class="health-item">
+      <div class="health-item-title">キャリー Carry Health<small>CME Basis vs FF Rate</small></div>
+      <div class="health-item-status h-good">🟢 HEALTHY 健全 (4.20% &gt; 3.625%)</div>
+    </div>
+    <div class="health-item">
+      <div class="health-item-title">OVERALL 総合</div>
+      <div class="health-item-status h-mixed">⚠ FRAGILE 脆弱</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── 6. ABSORPTION / 7. SELLER EXHAUSTION ── -->
+<div class="grid-2">
+<div class="card">
+  <div class="card-title">🧲 6. 吸収分析 / <span>ABSORPTION ANALYSIS</span></div>
+  <div class="flex-between" style="margin-bottom:8px;">
+    <span class="badge badge-bearish">WEAK ABSORPTION 吸収力弱</span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);">Hidden Buyer: 20–30%</span>
+  </div>
+  <div class="absorp-grid">
+    <div class="absorp-item"><div class="absorp-label">ETF Flow ETFフロー</div><div class="absorp-value warn">OUTFLOW 流出加速</div></div>
+    <div class="absorp-item"><div class="absorp-label">Spot CVD 現物</div><div class="absorp-value warn">NEGATIVE 負/低下</div></div>
+    <div class="absorp-item"><div class="absorp-label">Coinbase Premium</div><div class="absorp-value warn">-0.06% 負</div></div>
+    <div class="absorp-item"><div class="absorp-label">Exchange Reserve 取引所</div><div class="absorp-value ok">FALLING 低下中</div></div>
+    <div class="absorp-item"><div class="absorp-label">Funding Rate</div><div class="absorp-value warn">-0.0028% 負</div></div>
+    <div class="absorp-item"><div class="absorp-label">OI 建玉</div><div class="absorp-value neu">FALLING -16.7%</div></div>
+  </div>
+  <div class="mt8" style="padding:8px;background:var(--red-bg);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;color:var(--red2);">
+    Rule: Temporary Absorption 発動。バウンスはショートカバー主導（$43.9M &gt; ロング$17.4M）。有機的現物需要ではない。
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">😮 7. 売り手枯渇 / <span>SELLER EXHAUSTION</span></div>
+  <div class="flex-between" style="margin-bottom:8px;">
+    <span class="badge badge-neutral">SELLER FATIGUE 売り疲れ</span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);">35–45%</span>
+  </div>
+  <div class="metric-row"><span class="metric-label">OI</span><span class="metric-value up">低下 -$4.31B ✓ Leverage Flush</span></div>
+  <div class="metric-row"><span class="metric-label">Funding</span><span class="metric-value up">負 / ゼロ付近 ✓ Reset</span></div>
+  <div class="metric-row"><span class="metric-label">Long Liquidation 24H ロング清算</span><span class="metric-value neutral">$17.4M（低水準）</span></div>
+  <div class="metric-row"><span class="metric-label">Short Liquidation 24H ショート清算</span><span class="metric-value amber">$43.9M（スクイーズ中）</span></div>
+  <div class="metric-row"><span class="metric-label">Exchange Reserve 取引所準備金</span><span class="metric-value up">低下中 -0.256% ✓</span></div>
+  <div class="metric-row"><span class="metric-label">Price Reaction 価格反応</span><span class="metric-value up">$59,500→$61,860 バウンス</span></div>
+  <div class="mt8 text-xxs text-mono" style="color:var(--text2);">レバレッジ売り手は概ね排除済み。残存売り圧力はETF起源。真の枯渇にはETF安定化が必要。Fatigue（疲弊）として分類。Exhaustion（枯渇）ではない。</div>
+</div>
+</div>
+
+<!-- ── 8. EARLY BOTTOM DETECTION ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">🔍 8. 早期底値検知 / <span>EARLY BOTTOM DETECTION</span></div>
+  <div class="flex-between" style="margin-bottom:10px;">
+    <span class="badge badge-neutral">SCORE: 5.5 / 8 — MODERATE 中程度</span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);">DEVELOPING 形成中 / 35–45%</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+    <div class="absorp-item"><div class="absorp-label">1. ETF Outflow Persists ETF流出継続</div><div class="absorp-value ok">✅ YES</div></div>
+    <div class="absorp-item"><div class="absorp-label">2. Price Decline Slows 価格下落減速</div><div class="absorp-value ok">✅ YES +3.97%</div></div>
+    <div class="absorp-item"><div class="absorp-label">3. Funding Near Zero ファンディング</div><div class="absorp-value ok">✅ YES -0.0028%</div></div>
+    <div class="absorp-item"><div class="absorp-label">4. OI Falling OI低下</div><div class="absorp-value ok">✅ YES -16.7%</div></div>
+    <div class="absorp-item"><div class="absorp-label">5. Demand Deterioration Slowing 需要減速</div><div class="absorp-value neu">🟡 PARTIAL</div></div>
+    <div class="absorp-item"><div class="absorp-label">6. Stablecoin Dom Stops Rising 供給</div><div class="absorp-value warn">✗ NO -0.81%</div></div>
+    <div class="absorp-item"><div class="absorp-label">7. Price Sensitivity Falling 感度低下</div><div class="absorp-value ok">✅ YES バウンス</div></div>
+    <div class="absorp-item"><div class="absorp-label">8. Coinbase Premium Improving</div><div class="absorp-value warn">✗ NO -0.06%</div></div>
+  </div>
+  <div class="mt8" style="padding:8px 12px;background:var(--amber-light);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;color:var(--text2);">
+    <strong>Key Drivers 主要ドライバー:</strong> 200W SMA接触($39差)・OIフラッシュ(-16.7%)・Funding負リセット・CME Basis回復(0.63%→4.20%)・Miner Position Index(-0.87)・Puell Multiple(0.61)・LTH Supply+280K BTC蓄積中
+  </div>
+</div>
+</div>
+
+<!-- ── 9. LIQUIDITY QUALITY / 10. TOP SIGNALS ── -->
+<div class="grid-2">
+<div class="card">
+  <div class="card-title">💧 9. 流動性品質 / <span>LIQUIDITY QUALITY &amp; MICROSTRUCTURE</span></div>
+  <div class="flex-between" style="margin-bottom:8px;">
+    <span class="badge badge-bearish">WEAK LIQUIDITY 流動性弱</span>
+  </div>
+  <div class="metric-row"><span class="metric-label">分類 Classification</span><span class="metric-value down">Leverage-Flush Transition</span></div>
+  <div class="metric-row"><span class="metric-label">Spot-driven 現物主導</span><span class="metric-value down">NO（CVD負）</span></div>
+  <div class="metric-row"><span class="metric-label">ETF-driven ETF主導</span><span class="metric-value down">NEGATIVE 流出支配</span></div>
+  <div class="metric-row"><span class="metric-label">Leverage-driven レバ主導</span><span class="metric-value down">DEFLATING 収縮中</span></div>
+  <div class="metric-row"><span class="metric-label">Short-covering ショートカバー</span><span class="metric-value neutral">PARTIALLY ACTIVE 部分的</span></div>
+  <div class="metric-row"><span class="metric-label">Fear &amp; Greed 恐怖指数</span><span class="metric-value down">12 — EXTREME FEAR</span></div>
+  <div class="metric-row"><span class="metric-label">SNS Sentiment SNS感情</span><span class="metric-value down">弱気 Bearish</span></div>
+  <div class="metric-row"><span class="metric-label">Retail 小口投資家</span><span class="metric-value down">Weak 弱</span></div>
+  <div class="mt8 text-xxs text-mono" style="color:var(--text2);">市場は強制フロー（ETF解約・損切り）で動いている。ビッド深度薄。200W SMAが$61,821で機械的サポート提供中。</div>
+</div>
+
+<div class="card">
+  <div class="card-title">📡 10. トップシグナル / <span>TOP SIGNALS</span></div>
+  <div class="section-header">🔴 弱気シグナル / BEARISH SIGNALS</div>
+  <div class="signal-item"><div class="signal-dot bear"></div><span class="signal-code">B1</span><span class="signal-text">ETF流出 -$4,595M (30D) 機関投資家離脱構造的<br><small>ETF Outflow: Institutional Capital Exodus</small></span></div>
+  <div class="signal-item"><div class="signal-dot bear"></div><span class="signal-code">B2</span><span class="signal-text">Spot CVD 5/10〜低下 82K→60K帯 有機的需要なし<br><small>No organic spot demand</small></span></div>
+  <div class="signal-item"><div class="signal-dot bear"></div><span class="signal-code">B3</span><span class="signal-text">Coinbase Premium -0.06% 米国買い不在<br><small>No US institutional buying</small></span></div>
+  <div class="signal-item"><div class="signal-dot bear"></div><span class="signal-code">B4</span><span class="signal-text">Stablecoin Supply -0.81% (7D) 弾薬収縮<br><small>Dry powder depleting</small></span></div>
+  <div class="signal-item"><div class="signal-dot bear"></div><span class="signal-code">B5-8</span><span class="signal-text">STH全員含み損 / ATH-51% / 全SMA逆転 / F&amp;G=12<br><small>STH all underwater / All SMA reversed / Extreme Fear</small></span></div>
+  <div class="section-header mt8">🟢 強気シグナル / BULLISH SIGNALS</div>
+  <div class="signal-item"><div class="signal-dot bull"></div><span class="signal-code">G1</span><span class="signal-text">200W SMA接触 $61,821 歴史的マクロ底値<br><small>Historical macro bottom support level</small></span></div>
+  <div class="signal-item"><div class="signal-dot bull"></div><span class="signal-code">G2</span><span class="signal-text">CME Basis急回復 0.63%→4.20% &gt; FF Rate<br><small>Institutional carry trade confidence returns</small></span></div>
+  <div class="signal-item"><div class="signal-dot bull"></div><span class="signal-code">G3</span><span class="signal-text">LTH Supply +280K BTC蓄積 スマートマネー<br><small>Smart money accumulating during price decline</small></span></div>
+  <div class="signal-item"><div class="signal-dot bull"></div><span class="signal-code">G4-11</span><span class="signal-text">Puell 0.61 / MVRV Z 0.24 / NUPL 0.12 / OI Flush / Funding負 / Miner安定 / Hash Ribbons安全 / Exchange Reserve低下<br><small>Multiple historical bottom indicators activated</small></span></div>
+</div>
+</div>
+
+<!-- ── 11. STRUCTURAL DIVERGENCES ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">↔ 11. 構造的ダイバージェンス / <span>STRUCTURAL DIVERGENCES</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;">
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D1</span><span class="badge badge-warn">⚠ POSSIBLE TRAP ショートスクイーズ罠</span></div>
+      <div class="div-text">ETF -$4,595M(30D) vs Price +3.97%(1D)。機関流出中に価格回復。<br><small>ETF outflow vs price bounce divergence</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D2</span><span class="badge badge-bullish">🟢 BULLISH STRUCTURAL CME急回復</span></div>
+      <div class="div-text">CME Basis 0.63%→4.20% (7D)。機関キャリー確信急上昇。48-72H確認必須。<br><small>Institutional carry confidence surged</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D3</span><span class="badge badge-bearish">ALIGNED 一貫弱気</span></div>
+      <div class="div-text">Funding負 AND Spot CVD負。両方弱気で一貫。ダイバージェンスなし。<br><small>Consistent bearish alignment</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D4</span><span class="badge badge-neutral">NEUTRAL デレバレッジ</span></div>
+      <div class="div-text">OI -16.7% AND Price +3.97%。ショートカバー/デレバレッジバウンス。<br><small>Deleveraging bounce, not structural bullish</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D5</span><span class="badge badge-neutral">NORMAL DXY相関</span></div>
+      <div class="div-text">DXY 100.071上昇 & BTC低迷。予想される負の相関。<br><small>Expected negative correlation with dollar strength</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D6</span><span class="badge badge-bearish">⚠ BEARISH DIV ドライパウダー枯渇</span></div>
+      <div class="div-text">Stablecoin Dom高(12.449) AND Supply収縮(-0.81%)。ステーブルコイン保有者は離脱中。<br><small>Stablecoin holders exiting, not waiting to buy</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D7</span><span class="badge badge-neutral">NORMAL NUPL接近</span></div>
+      <div class="div-text">NUPL 0.12。〜$54,559でNUPL=0 システミック損失圏接近。<br><small>Approaching systemic unrealized loss zone</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D8</span><span class="badge badge-bullish">🟢 BULLISH LTH蓄積</span></div>
+      <div class="div-text">LTH Supply +280K BTC (T-30→T)。価格下落中にスマートマネー蓄積。<br><small>Smart money accumulating during price decline</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">D9</span><span class="badge badge-bearish">ALIGNED 一貫弱気</span></div>
+      <div class="div-text">Coinbase Premium負 AND ETF流出。米国参加者どちらも動かず。<br><small>US market participants inactive on both channels</small></div>
+    </div>
+    <div class="div-item">
+      <div class="div-header"><span class="div-code">TOX</span><span class="badge badge-bullish">TOXIC IMBALANCE 未発動</span></div>
+      <div class="div-text">4条件（Price↓ OI↑ Funding↑ ETF↓）不一致。毒性インバランス未発動。<br><small>Toxic imbalance not triggered</small></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── 12. BOTTOM DETECTION ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">🎯 12. 底値検知 / <span>BOTTOM DETECTION</span></div>
+  <div class="flex-between" style="margin-bottom:12px;">
+    <span class="badge badge-neutral">Possible 3/4 · Confirmed 2/6 — DEVELOPING 形成中</span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);">未確認 Not Confirmed</span>
+  </div>
+  <div class="bottom-grid">
+    <div class="bottom-col">
+      <div class="bottom-col-title possible">候補条件 POSSIBLE CHECK (3/4)</div>
+      <div class="bottom-check-item">
+        <span class="check-icon">✅</span>
+        <span class="check-label">MVRV &lt; 1.5<span class="check-val">MVRV = 1.13 ✓</span></span>
+      </div>
+      <div class="bottom-check-item">
+        <span class="check-icon">✅</span>
+        <span class="check-label">Fear &amp; Greed &lt; 30<span class="check-val">F&G = 12 ✓</span></span>
+      </div>
+      <div class="bottom-check-item">
+        <span class="check-icon">✅</span>
+        <span class="check-label">Funding Reset ファンディング<span class="check-val">-0.0028% 負リセット ✓</span></span>
+      </div>
+      <div class="bottom-check-item">
+        <span class="check-icon">✗</span>
+        <span class="check-label" style="color:var(--text3);">Price near STH RP STH実現価格接近<span class="check-val">STH RP $74,594 / 現在 $61,860 (-17%) 未達</span></span>
+      </div>
+    </div>
+    <div class="bottom-col">
+      <div class="bottom-col-title confirmed">確定条件 CONFIRMED CHECK (2/6)</div>
+      <div class="confirmed-bg">
+        <div class="bottom-check-item">
+          <span class="check-icon">✗</span>
+          <span class="check-label" style="color:var(--text3);">ETF Inflow Recovery ETF流入回復<span class="check-val">流出継続 -$325.7M/1D ✗</span></span>
+        </div>
+        <div class="bottom-check-item">
+          <span class="check-icon">✗</span>
+          <span class="check-label" style="color:var(--text3);">Coinbase Premium Positive<span class="check-val">-0.06% 負 ✗</span></span>
+        </div>
+        <div class="bottom-check-item">
+          <span class="check-icon">✗</span>
+          <span class="check-label" style="color:var(--text3);">Spot CVD Recovery 現物CVD回復<span class="check-val">5/10〜低下継続 ✗</span></span>
+        </div>
+        <div class="bottom-check-item">
+          <span class="check-icon">✅</span>
+          <span class="check-label">LTH Net Position &gt; 0 LTH蓄積<span class="check-val">+280K BTC ✓</span></span>
+        </div>
+        <div class="bottom-check-item">
+          <span class="check-icon">✗</span>
+          <span class="check-label" style="color:var(--text3);">Stablecoin Supply Change &gt; 0<span class="check-val">-0.81% (7D) ✗</span></span>
+        </div>
+        <div class="bottom-check-item">
+          <span class="check-icon">✅</span>
+          <span class="check-label">CME Basis &gt; FF Rate<span class="check-val">4.20% &gt; 3.625% ✓</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt8" style="padding:8px 12px;background:var(--yellow-bg);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;color:var(--text2);">
+    VERDICT: Possible 3/4・Confirmed 2/6。底値形成は進行中だが未確認。欠如重要条件: ETF反転・Coinbase Premium・Spot CVD。<br>
+    <small>Bottom forming in progress but unconfirmed. Missing: ETF reversal, Coinbase Premium positive, Spot CVD recovery.</small>
+  </div>
+</div>
+</div>
+
+<!-- ── 13. CYCLE POSITION ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">🔄 13. サイクルポジション / <span>CYCLE POSITION</span></div>
+  <div style="text-align:center;margin:8px 0 16px 0;">
+    <div style="font-family:var(--font-display);font-size:18px;color:var(--amber2);letter-spacing:2px;">LATE BEAR TRANSITION</div>
+    <div style="font-family:var(--font-display);font-size:13px;color:var(--text3);margin-top:2px;">ベアー転換後期 → キャピチュレーション境界接近</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text3);margin-top:4px;">最終底値から20%以内の確率: 45–55% / Probability within 20% of final bottom</div>
+  </div>
+  <div class="cycle-bar-wrap">
+    <div class="cycle-bar-track">
+      <div class="cycle-bar-fill"></div>
+      <div class="cycle-bar-marker" title="現在位置 Current Position"></div>
+    </div>
+    <div class="cycle-labels">
+      <span>Bull 強気</span>
+      <span>Early Bear 初期弱気</span>
+      <span>Mid Bear 中期弱気</span>
+      <span>◀ 現在 NOW</span>
+      <span>Capitulation キャピ</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px;">
+    <div class="km-item"><div class="km-label">ATH Drawdown 下落率</div><div class="km-value" style="color:var(--red);">-50.9%</div><div class="km-sub">ベア市場深度確認</div></div>
+    <div class="km-item"><div class="km-label">MVRV Z-Score</div><div class="km-value" style="color:var(--amber2);">0.24</div><div class="km-sub">歴史的底値レンジ</div></div>
+    <div class="km-item"><div class="km-label">MVRV Ratio</div><div class="km-value" style="color:var(--amber2);">1.13</div><div class="km-sub">1.0 = 実現価格接近</div></div>
+    <div class="km-item"><div class="km-label">NUPL</div><div class="km-value" style="color:var(--yellow);">0.12</div><div class="km-sub">0 = キャピ圏接近</div></div>
+    <div class="km-item"><div class="km-label">Puell Multiple</div><div class="km-value" style="color:var(--amber2);">0.61</div><div class="km-sub">深い割安ゾーン</div></div>
+    <div class="km-item"><div class="km-label">LTH-SOPR</div><div class="km-value" style="color:var(--yellow);">0.78</div><div class="km-sub">LTH損失で売却中</div></div>
+    <div class="km-item"><div class="km-label">STH-SOPR</div><div class="km-value" style="color:var(--yellow);">0.96</div><div class="km-sub">STH BEP付近</div></div>
+    <div class="km-item"><div class="km-label">Fear &amp; Greed 恐怖</div><div class="km-value" style="color:var(--red);">12</div><div class="km-sub">EXTREME FEAR</div></div>
+  </div>
+  <div class="mt8" style="padding:8px 12px;background:var(--bg3);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;color:var(--text2);">
+    NUPL=0 対応価格: 〜$54,559 / NUPL=-0.10: 〜$49,599 / 2022底値比較: NUPL=-0.28 (現在0.12 — 未達)<br>
+    <small>NUPL=0 price level: ~$54,559 / Historical 2022 bottom NUPL=-0.28 (currently 0.12, not reached)</small>
+  </div>
+</div>
+</div>
+
+<!-- ── 14. RISK ANALYSIS ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">⚠ 14. リスク分析 / <span>RISK ANALYSIS</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-bottom:12px;">
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R1</span><span class="risk-title">ETF構造的流出 / ETF Structural Outflow</span></div>
+      <div class="risk-text">30D: -$4,595M / 平均CB $83,085 / 含み損〜-$21,225/BTC。解約圧力は構造的継続。<br><small>Avg cost basis $83,085, institutional holders in deep loss.</small></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R2</span><span class="risk-title">⛔ VETO Stablecoin Supply収縮</span></div>
+      <div class="risk-text">-0.81% (7D)。ドライパウダー枯渇中。構造的拒絶条件発動中。<br><small>Buying power structurally declining. Veto condition active.</small></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R3</span><span class="risk-title">200W SMA崩壊リスク / 200W SMA Breakdown</span></div>
+      <div class="risk-text">$61,860 vs $61,821 = $39差。週足クローズ割れで深刻な構造崩壊。<br><small>Only $39 above critical support. Weekly close break = severe signal.</small></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R4</span><span class="risk-title">STHオーバーハング / STH Overhang</span></div>
+      <div class="risk-text">STH RP $74,594。$70K+回復ラリーは重い分配圧力に直面。<br><small>All STH underwater, heavy distribution ahead.</small></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R5</span><span class="risk-title">マクロ逆風 / Macro Headwinds</span></div>
+      <div class="risk-text">DXY 100.071 / US10Y 4.53% / VIX 21.51。リスクオフ継続。<br><small>Strong dollar, high real yields, moderate fear.</small></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R6</span><span class="risk-title">顕在需要崩壊 / Apparent Demand Collapse</span></div>
+      <div class="risk-text">30D: -1.64B → -9.5B。需要破壊が加速中。<br><small>Accelerating demand destruction over 30 days.</small></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-header"><span class="risk-code">R7</span><span class="risk-title">Liquidation Heatmap</span></div>
+      <div class="risk-text">$60,200: ロング清算$160M（崩壊→カスケード）/ $62,200: ショート清算$35M（現在$61,860接近）<br><small>Long cluster $60.2K / Short cluster $62.2K — current price $61,860</small></div>
+    </div>
+  </div>
+  <div class="section-header">最大下落シナリオ / MAXIMUM DRAWDOWN SCENARIOS</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;">
+    <div style="padding:8px;background:var(--bg3);border-radius:var(--radius2);border-left:3px solid var(--yellow);">
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">Scenario A ベースベア</div>
+      <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--yellow);">$53,109</div>
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">Realized Price / -14.1%</div>
+    </div>
+    <div style="padding:8px;background:var(--bg3);border-radius:var(--radius2);border-left:3px solid var(--amber2);">
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">Scenario B ディープベア</div>
+      <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--amber2);">$54,559</div>
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">NUPL=0 / -11.8%</div>
+    </div>
+    <div style="padding:8px;background:var(--red-bg);border-radius:var(--radius2);border-left:3px solid var(--red);">
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">Scenario C キャピチュレーション</div>
+      <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--red);">$49,599</div>
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">NUPL=-0.10 / -19.8%</div>
+    </div>
+    <div style="padding:8px;background:var(--red-bg2);border-radius:var(--radius2);border-left:3px solid var(--red2);">
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">Scenario D ヒストリカル極値</div>
+      <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--red2);">$44,400–$45,466</div>
+      <div style="font-size:9px;font-family:var(--font-mono);color:var(--text3);">2022アナログ / -26〜-28%</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── 15. SCENARIO TABLE ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">📊 15. シナリオ分析 / <span>SCENARIO TABLE</span></div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-bottom:10px;">確率合計: 18+42+30+10 = 100% ✓ / Total probability: 100% ✓</div>
+  <div class="scenario-grid">
+    <div class="scenario-card sc-bull">
+      <div class="sc-title">BULLISH 強気</div>
+      <div class="sc-prob">18%</div>
+      <div class="sc-row"><strong>Trigger:</strong> ETF反転+Coinbase正転+200W SMA確認保持</div>
+      <div class="sc-row"><strong>Price Range:</strong> $65,000–$72,000</div>
+      <div class="sc-row"><strong>Key:</strong> CME Basis 4.20%維持・LTH蓄積</div>
+      <div class="sc-row"><strong>Failure:</strong> ETF流出再加速・DXY 101+</div>
+      <span class="sc-action">Scale In 段階参入</span>
+    </div>
+    <div class="scenario-card sc-base">
+      <div class="sc-title">BASE 基本 ★最有力</div>
+      <div class="sc-prob">42%</div>
+      <div class="sc-row"><strong>Trigger:</strong> 200W SMA保持・$58K–$65Kコンソリデーション</div>
+      <div class="sc-row"><strong>Price Range:</strong> $58,000–$65,000</div>
+      <div class="sc-row"><strong>Key:</strong> ETF流出減速・レバレッジ完全フラッシュ</div>
+      <div class="sc-row"><strong>Failure:</strong> ETF再加速・Fedタカ派</div>
+      <span class="sc-action">Neutral 中立観察</span>
+    </div>
+    <div class="scenario-card sc-bear">
+      <div class="sc-title">BEARISH 弱気</div>
+      <div class="sc-prob">30%</div>
+      <div class="sc-row"><strong>Trigger:</strong> 200W SMA週足崩壊・ETF流出継続</div>
+      <div class="sc-row"><strong>Price Range:</strong> $49,599–$55,000</div>
+      <div class="sc-row"><strong>Key:</strong> Stablecoin VETO・需要破壊-9.5B</div>
+      <div class="sc-row"><strong>Failure:</strong> ETF流入サプライズ・マクロピボット</div>
+      <span class="sc-action">段階蓄積 T1-T3</span>
+    </div>
+    <div class="scenario-card sc-cap">
+      <div class="sc-title">CAPITULATION キャピ</div>
+      <div class="sc-prob">10%</div>
+      <div class="sc-row"><strong>Trigger:</strong> 200W週足割れ+MSTR強制売り+ETFカスケード</div>
+      <div class="sc-row"><strong>Price Range:</strong> $44,000–$49,000</div>
+      <div class="sc-row"><strong>Key:</strong> NUPL -0.10〜-0.20 / 2022アナログ</div>
+      <div class="sc-row"><strong>Failure:</strong> Fed緊急ピボット・QE再開</div>
+      <span class="sc-action">Capital Preservation 資本保全</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── 16. PORTFOLIO DECISION ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">💼 16. ポートフォリオ判断 / <span>PORTFOLIO DECISION</span></div>
+
+  <!-- VETO ALERT -->
+  <div class="veto-alert">
+    <span style="font-size:20px;">⛔</span>
+    <div>
+      <strong>構造的拒絶条件発動中 / STRUCTURAL VETO ACTIVE</strong>
+      Stablecoin Total Supply Change &lt; 0: -0.81% (7D) — 判定を強制ダウングレード。購買力が構造的に収縮中。<br>
+      <small>Stablecoin supply contraction → Verdict forced to NEUTRAL or below.</small>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+    <div style="padding:8px;background:var(--green-bg);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;">
+      <div style="color:var(--text3);margin-bottom:2px;">V1 CME Basis vs FF Rate</div>
+      <div style="color:var(--green);font-weight:700;">✅ VETO未発動 4.20% &gt; 3.625%</div>
+    </div>
+    <div style="padding:8px;background:var(--green-bg);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;">
+      <div style="color:var(--text3);margin-bottom:2px;">V2 LTH Net Position</div>
+      <div style="color:var(--green);font-weight:700;">✅ VETO未発動 +280K BTC</div>
+    </div>
+    <div style="padding:8px;background:var(--red-bg);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;">
+      <div style="color:var(--text3);margin-bottom:2px;">V3 Stablecoin Supply</div>
+      <div style="color:var(--red);font-weight:700;">🚨 VETO発動 -0.81% (7D)</div>
+    </div>
+  </div>
+
+  <div class="portfolio-block">
+    <div class="pie-wrap">
+      <svg width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#e8d5b8" stroke-width="18"/>
+        <!-- Cash 62.5% = 225deg -->
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#f5a623" stroke-width="18"
+          stroke-dasharray="157 94" stroke-dashoffset="0"
+          transform="rotate(-90 50 50)"/>
+        <!-- BTC 37.5% = 135deg -->
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#e8431a" stroke-width="18"
+          stroke-dasharray="94 157" stroke-dashoffset="-157"
+          transform="rotate(-90 50 50)"/>
+      </svg>
+      <div class="pie-label">
+        <div class="pie-label-main">NEUTRAL</div>
+        <div class="pie-label-sub">判定</div>
+      </div>
+    </div>
+    <div class="pie-legend">
+      <div class="pie-legend-item">
+        <div class="pie-dot" style="background:var(--amber);"></div>
+        <span>キャッシュ CASH: 60–65%</span>
+      </div>
+      <div class="pie-legend-item">
+        <div class="pie-dot" style="background:var(--red);"></div>
+        <span>BTC配分 ALLOCATION: 35–40%</span>
+      </div>
+      <div class="pie-legend-item">
+        <div class="pie-dot" style="background:var(--red2);"></div>
+        <span>最大下落想定 Max DD: -28% (~$44K)</span>
+      </div>
+    </div>
+    <div class="buy-zones">
+      <div style="font-family:var(--font-display);font-size:10px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;">買いゾーン / BUY ZONES</div>
+      <div class="zone-row"><span class="zone-label">ZONE A</span><span class="zone-price">$61,860 (現在値 NOW)</span><span class="zone-pct">200W SMA接触</span><span class="zone-size">10%</span></div>
+      <div class="zone-row"><span class="zone-label">ZONE B</span><span class="zone-price">$58,000–$60,000</span><span class="zone-pct">ETF減速時</span><span class="zone-size">10%</span></div>
+      <div class="zone-row"><span class="zone-label">ZONE C ★</span><span class="zone-price">$54,559–$55,000</span><span class="zone-pct">NUPL=0 主要ターゲット</span><span class="zone-size">30%</span></div>
+      <div class="zone-row"><span class="zone-label">ZONE D</span><span class="zone-price">$49,599–$50,000</span><span class="zone-pct">NUPL=-0.10</span><span class="zone-size">30%</span></div>
+      <div class="zone-row" style="border-left-color:var(--red2);"><span class="zone-label">ZONE E</span><span class="zone-price">$44,000–$45,466</span><span class="zone-pct">キャピ時のみ</span><span class="zone-size">20%</span></div>
+    </div>
+  </div>
+
+  <div class="mt8" style="padding:8px 12px;background:var(--yellow-bg);border-radius:var(--radius2);font-family:var(--font-mono);font-size:10px;color:var(--text2);">
+    <strong>Scale In アップグレード条件 (現在 0/4充足):</strong><br>
+    ☐ ETF Flow 7D純流入転換 / ☐ Coinbase Premium正転 / ☐ Spot CVD正転 / ☐ Stablecoin Supply Change &gt; 0
+  </div>
+</div>
+</div>
+
+<!-- ── 17. EVENT RISKS ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">🚨 17. イベントリスク / <span>EVENT RISKS</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;">
+    <div class="event-item">
+      <div class="event-header">
+        <span class="event-code">E1</span>
+        <span class="event-title">Fed政策サプライズ / Fed Policy Surprise</span>
+        <span class="event-impact">HIGH IMPACT 高影響</span>
+      </div>
+      <div class="event-text">FF Rate 3.50–3.75% / US10Y 4.53%。タカ派再燃→DXYスパイク→BTC急落。<br>モニタリング: 6月CPI・FOMC</div>
+    </div>
+    <div class="event-item" style="border-left-color:var(--red);">
+      <div class="event-header">
+        <span class="event-code">E2</span>
+        <span class="event-title">200W SMA週足クローズ / 200W SMA Weekly Close</span>
+        <span class="event-impact">近期最重要 MOST CRITICAL</span>
+      </div>
+      <div class="event-text">$61,821 vs $61,860 = $39差。日曜クローズ監視必須。割れ→深刻な構造崩壊。</div>
+    </div>
+    <div class="event-item">
+      <div class="event-header">
+        <span class="event-code">E3</span>
+        <span class="event-title">ETF解約カスケード / ETF Redemption Cascade</span>
+        <span class="event-impact">HIGH IMPACT</span>
+      </div>
+      <div class="event-text">累積純流入$53,992M / 平均CB $83,085 / 全保有者約25%含み損。<br>価格低迷継続→解約加速リスク。</div>
+    </div>
+    <div class="event-item">
+      <div class="event-header">
+        <span class="event-code">E4</span>
+        <span class="event-title">Liquidation Heatmap</span>
+        <span class="event-impact">MEDIUM IMPACT</span>
+      </div>
+      <div class="event-text">$60,200: ロング$160M崩壊→カスケード / $62,200: ショート$35M（現在$61,860接近→即座スクイーズ）</div>
+    </div>
+    <div class="event-item">
+      <div class="event-header">
+        <span class="event-code">E5-7</span>
+        <span class="event-title">マイナーキャピ / マクロコンテイジョン / 需要破壊</span>
+        <span class="event-impact">MEDIUM IMPACT</span>
+      </div>
+      <div class="event-text">Hash Ribbons: 30DMA(978M)&gt;60DMA(968M) デッドクロスなし。VIX 21.51 中程度。SPX 7,383高水準。需要30D:-9.5B加速中。</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── 18. COUNTER EVIDENCE ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">⚖ 18. 対抗証拠 / <span>COUNTER EVIDENCE</span></div>
+  <div style="margin-bottom:8px;">
+    <span class="badge badge-neutral">FINAL BALANCE: NEUTRAL 最終判定 中立</span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-left:8px;">強気構造シグナル本物 / 弱気フローシグナルが現在進行中で優位</span>
+  </div>
+  <div class="section-header">🟢 強気対抗論拠 / BULLISH COUNTER ARGUMENTS</div>
+  <div class="counter-item counter-bull">
+    <div class="counter-title">COUNTER 1: CME Basis回復は構造的に重要 / CME Basis Recovery is Structurally Significant</div>
+    <div class="counter-text">0.63%→4.20%へ7日間で6.6倍上昇。最強の機関投資家センチメント指標の一つ。Confirmed Bottomチェックリスト「CME Basis &gt; FF Rate」を今サイクルで初めて充足。<br><small>6.6x surge in 7 days. First time CME Basis &gt; FF Rate confirmed this cycle.</small></div>
+  </div>
+  <div class="counter-item counter-bull">
+    <div class="counter-title">COUNTER 2: 下落中のLTH蓄積は最強の歴史的底値シグナル / LTH Accumulation During Decline</div>
+    <div class="counter-text">+280K BTC増加（価格$59,500へ下落中）。2018年・2022年においてLTH蓄積は価格回復の1〜3ヶ月前に先行。<br><small>In 2018 and 2022, LTH accumulation preceded price recovery by 1-3 months.</small></div>
+  </div>
+  <div class="counter-item counter-bull">
+    <div class="counter-title">COUNTER 3: 極度の恐怖下での200W SMA接触は歴史的買いゾーン / 200W SMA Touch + Extreme Fear</div>
+    <div class="counter-text">200W SMAは週足クローズで永続的に割れたことがない。Fear &amp; Greed=12。複数年の観点からのリスク/リワードは段階的蓄積を支持。<br><small>200W SMA never permanently breached on weekly close. Asymmetric long-term entry opportunity.</small></div>
+  </div>
+  <div class="counter-item counter-bull">
+    <div class="counter-title">COUNTER 4: PuellとMVRV歴史的底値ゾーン / Puell &amp; MVRV Historical Bottom Zone</div>
+    <div class="counter-text">Puell Multiple 0.61 + MVRV Z-Score 0.24。歴史的ベア市場最終蓄積フェーズを示すレンジ。<br><small>Both indicators in ranges historically associated with final accumulation phase.</small></div>
+  </div>
+  <div class="section-header">🔴 オーバーライド弱気論拠 / BEARISH OVERRIDE ARGUMENTS</div>
+  <div class="counter-item counter-bear">
+    <div class="counter-title">OVERRIDE 1-4: ETF流出(優先Lv2) / Stablecoin VETO / 需要破壊加速 / 200W SMAは床ではない</div>
+    <div class="counter-text">ETF -$4,595M(30D)は優先レベル2。Stablecoin VETO購買力除去。需要-9.5B加速。200W SMA崩壊時は前例なく壊滅的。<br><small>ETF outflow L2 priority · Stablecoin VETO · Demand destruction · 200W SMA is support not floor</small></div>
+  </div>
+</div>
+</div>
+
+<!-- ── 19. KEY METRICS ── -->
+<div class="grid-1">
+<div class="card">
+  <div class="card-title">📈 19. キーメトリクス / <span>KEY METRICS</span></div>
+  <div class="km-grid">
+    <div class="km-item">
+      <div class="km-label">Funding Rate ファンディング</div>
+      <div class="km-value" style="color:var(--yellow);">-0.0028%</div>
+      <div class="km-sub">T-7: +0.0022%</div>
+      <div class="km-status" style="color:var(--yellow);">Short支配 ショート</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Open Interest OI建玉</div>
+      <div class="km-value" style="color:var(--red);">$21.56B</div>
+      <div class="km-sub">T-7: $25.87B</div>
+      <div class="km-status" style="color:var(--red);">-$4.31B / -16.7%</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">ETF Netflow 1D</div>
+      <div class="km-value" style="color:var(--red);">-$325.7M</div>
+      <div class="km-sub">30D: -$4,595M</div>
+      <div class="km-status" style="color:var(--red);">流出加速 Accelerating</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Stablecoin Dominance</div>
+      <div class="km-value" style="color:var(--red);">12.449</div>
+      <div class="km-sub">Supply -0.81% (7D)</div>
+      <div class="km-status" style="color:var(--red);">⛔ VETO発動中</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">SOPR (STH)</div>
+      <div class="km-value" style="color:var(--yellow);">0.96</div>
+      <div class="km-sub">BEP付近</div>
+      <div class="km-status" style="color:var(--yellow);">軽度苦境 Mild</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">MVRV Z-Score</div>
+      <div class="km-value" style="color:var(--amber2);">0.24</div>
+      <div class="km-sub">歴史的底値レンジ</div>
+      <div class="km-status" style="color:var(--amber2);">底値圏 Bottom Zone</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">NUPL</div>
+      <div class="km-value" style="color:var(--yellow);">0.12</div>
+      <div class="km-sub">0 = キャピ圏</div>
+      <div class="km-status" style="color:var(--yellow);">接近中 Approaching</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Exchange Reserve 取引所</div>
+      <div class="km-value" style="color:var(--green);">低下中 -0.256%</div>
+      <div class="km-sub">3D変化</div>
+      <div class="km-status" style="color:var(--green);">Mild Positive</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Long/Short Ratio</div>
+      <div class="km-value" style="color:var(--yellow);">Short支配</div>
+      <div class="km-sub">Funding: -0.0028%</div>
+      <div class="km-status" style="color:var(--yellow);">ショートスクイーズ燃料装填済</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Realized Cap 実現時価総額</div>
+      <div class="km-value" style="color:var(--green);">$53,109</div>
+      <div class="km-sub">Realized Price</div>
+      <div class="km-status" style="color:var(--green);">+16.5% Above</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Puell Multiple</div>
+      <div class="km-value" style="color:var(--amber2);">0.61</div>
+      <div class="km-sub">&lt;0.5 = 歴史的底値</div>
+      <div class="km-status" style="color:var(--amber2);">深い割安ゾーン</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Hash Ribbons ハッシュ</div>
+      <div class="km-value" style="color:var(--green);">安全 SAFE</div>
+      <div class="km-sub">30DMA 978M &gt; 60DMA 968M</div>
+      <div class="km-status" style="color:var(--green);">デッドクロスなし</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">CME Basis</div>
+      <div class="km-value" style="color:var(--green);">4.20%</div>
+      <div class="km-sub">T-7: 0.63%</div>
+      <div class="km-status" style="color:var(--green);">&gt; FF Rate 3.625%</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">DXY ドル指数</div>
+      <div class="km-value" style="color:var(--red);">100.071</div>
+      <div class="km-sub">上昇 ドル堅調</div>
+      <div class="km-status" style="color:var(--red);">BTC圧迫継続</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">LTH Supply 長期保有</div>
+      <div class="km-value" style="color:var(--green);">16.34M BTC</div>
+      <div class="km-sub">T-30: 16.06M</div>
+      <div class="km-status" style="color:var(--green);">+280K 蓄積中</div>
+    </div>
+    <div class="km-item">
+      <div class="km-label">Miner Position Index</div>
+      <div class="km-value" style="color:var(--green);">-0.87</div>
+      <div class="km-sub">積極的売りなし</div>
+      <div class="km-status" style="color:var(--green);">Stable 安定</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── 20. RESEARCH SOURCES ── -->
+<div class="grid-1">
+<div class="card" style="background:var(--surface2);">
+  <div class="card-title">📚 20. リサーチソース / <span>RESEARCH SOURCES</span></div>
+  <div class="sources-grid">
+    <div class="source-chip">Glassnode</div>
+    <div class="source-chip">CryptoQuant</div>
+    <div class="source-chip">Coinglass</div>
+    <div class="source-chip">CME Group</div>
+    <div class="source-chip">FRED</div>
+    <div class="source-chip">TradingEconomics</div>
+    <div class="source-chip">Binance Research</div>
+    <div class="source-chip">CoinShares</div>
+    <div class="source-chip">The Block</div>
+    <div class="source-chip">Kaiko</div>
+    <div class="source-chip">DefiLlama</div>
+    <div class="source-chip">TradingView</div>
+  </div>
+  <div class="mt8" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg3);border-radius:var(--radius2);">
+    <img src="myavat.png" class="avatar" alt="MASKED_N">
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);">
+      <strong style="color:var(--text2);">MASKED_N</strong> · BTC STRUCTURE ANALYZER ENGINE<br>
+      SESSION: 2026-06-07 · VETO: STABLECOIN SUPPLY CONTRACTION · STATUS: BOTTOM DEVELOPING
+    </div>
+    <div style="margin-left:auto;font-family:var(--font-mono);font-size:9px;color:var(--text3);text-align:right;">
+      200W SMA STATUS<br>
+      <strong style="color:var(--red);">CRITICAL — 週足クローズ監視</strong>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- /main -->
+</body>
+</html>
